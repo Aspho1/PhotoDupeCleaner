@@ -28,7 +28,7 @@ Built for cleaning up exported Apple Photos libraries (handles `.heic`/
 Requires Python 3.13+. Uses [`uv`](https://docs.astral.sh/uv/) for environment management.
 
 ```bash
-git clone <repo-url> PhotoDupeCleaner
+git clone git@github.com:Aspho1/PhotoDupeCleaner.git PhotoDupeCleaner
 cd PhotoDupeCleaner
 uv sync
 ```
