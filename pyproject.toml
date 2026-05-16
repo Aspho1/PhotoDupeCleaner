@@ -1,9 +1,23 @@
 [project]
 name = "photodupecleaner"
 version = "0.1.0"
-description = "A simple duplicate photo cleaner"
+description = "Find and remove duplicate photos with a CLI or a local web UI."
 readme = "README.md"
 requires-python = ">=3.13"
+license = { text = "MIT" }
+authors = [{ name = "Aspho1" }]
+keywords = ["photos", "duplicates", "phash", "imagehash", "heic", "deduplication"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Environment :: Web Environment",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Utilities",
+]
 dependencies = [
     "numpy>=2.4.4",
     "pillow>=12.2.0",
@@ -11,3 +25,25 @@ dependencies = [
     "pillow-heif>=0.20.0",
     "flask>=3.0.0",
 ]
+
+[project.optional-dependencies]
+dev = [
+    "black>=25.1.0",
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.black]
+line-length = 100
+target-version = ["py313"]
+# Don't reformat generated/vendored content.
+extend-exclude = '''
+/(
+    \.venv
+  | __pycache__
+  | uv\.lock
+)/
+'''
