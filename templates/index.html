@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhotoDupeCleaner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand">
+    <span class="brand-mark">◆</span>
+    <span class="brand-name">PhotoDupeCleaner</span>
+  </div>
+  <div class="brand-sub">find &amp; review duplicate photos</div>
+</header>
+
+<main>
+
+  <!-- ───────────────── Step 1: input folder ───────────────── -->
+  <section class="card" id="step-input">
+    <h2><span class="step-num">1</span> Input folder</h2>
+    <div class="row">
+      <input id="input-path" type="text" placeholder="/home/you/Pictures">
+      <button id="btn-browse-input" class="ghost">Browse…</button>
+      <button id="btn-scan" class="primary">Scan</button>
+    </div>
+    <div id="scan-status" class="status"></div>
+    <table id="ext-table" class="ext-table hidden"></table>
+  </section>
+
+  <!-- ───────────────── Step 2: compute hashes ───────────────── -->
+  <section class="card hidden" id="step-hash">
+    <h2><span class="step-num">2</span> Compute perceptual hashes</h2>
+    <div class="row">
+      <label>
+        Hash size
+        <input id="hash-size" type="number" min="4" max="16" value="8" step="1">
+      </label>
+      <span class="hint">8 → 64-bit hash. Larger = more sensitive to small differences, slower.</span>
+      <button id="btn-hash" class="primary">Compute hashes</button>
+    </div>
+    <div id="hash-status" class="status"></div>
+  </section>
+
+  <!-- ───────────────── Step 3: threshold + clusters ───────────────── -->
+  <section class="card hidden" id="step-cluster">
+    <h2><span class="step-num">3</span> Review duplicate clusters</h2>
+    <div class="row threshold-row">
+      <label class="threshold-label">
+        Match tolerance
+        <strong id="threshold-value">5</strong>
+        <span class="hint">/ <span id="threshold-max">—</span></span>
+      </label>
+      <span class="hint slider-end-label">strict</span>
+      <input id="threshold-slider" type="range" min="0" max="1" value="0">
+      <span class="hint slider-end-label">loose</span>
+    </div>
+    <div class="hint subhint">
+      Higher values include looser matches. <strong>strict</strong> = only near-identical pairs cluster;
+      <strong>loose</strong> = the whole library collapses into one cluster.
+    </div>
+    <div id="cluster-status" class="status"></div>
+
+    <div id="carousel" class="hidden">
+      <div class="carousel-head">
+        <button id="btn-prev" class="ghost">‹ Prev</button>
+        <span id="cluster-counter">—</span>
+        <button id="btn-next" class="ghost">Next ›</button>
+      </div>
+      <div id="cluster-stage" class="cluster-stage"></div>
+      <div class="carousel-foot hint">
+        Click an image to <em>deselect</em> it — deselected files won't be copied to the output folder.
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────── Step 4: copy ───────────────── -->
+  <section class="card hidden" id="step-output">
+    <h2><span class="step-num">4</span> Output</h2>
+    <div class="row">
+      <input id="output-path" type="text" placeholder="/home/you/Pictures-cleaned">
+      <button id="btn-browse-output" class="ghost">Browse…</button>
+    </div>
+    <div class="row">
+      <label class="checkbox">
+        <input id="flatten" type="checkbox">
+        Flatten output (drop subdirectory structure)
+      </label>
+    </div>
+    <div class="row">
+      <button id="btn-copy" class="primary big">Finish &amp; Copy</button>
+      <span id="copy-summary" class="status"></span>
+    </div>
+    <details id="copy-cmd-wrap" class="hidden">
+      <summary>If the copy from the browser doesn't suit you, here's an equivalent shell command:</summary>
+      <pre id="copy-cmd"></pre>
+    </details>
+  </section>
+
+</main>
+
+<!-- ───────────────── Browse modal ───────────────── -->
+<div id="modal" class="modal-backdrop hidden">
+  <div class="modal">
+    <div class="modal-head">
+      <strong id="modal-title">Browse folder</strong>
+      <button id="modal-close" class="ghost">✕</button>
+    </div>
+    <div class="modal-pathbar">
+      <input id="modal-path" type="text">
+      <button id="modal-go" class="ghost">Go</button>
+    </div>
+    <ul id="modal-entries" class="modal-list"></ul>
+    <div class="modal-foot">
+      <button id="modal-select" class="primary">Select this folder</button>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
