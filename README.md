@@ -2,7 +2,8 @@
 
 A local-only tool for finding and removing duplicate (or near-duplicate)
 photos from a directory tree, with both a command-line interface and a
-browser UI for visual review.
+browser UI for visual review. This package is designed around
+deduplicating 'photos' (not videos) from an iPhone.
 
 Built for cleaning up exported Apple Photos libraries (handles `.heic`/
 `.heif` natively), but works on any folder of `.jpg`/`.jpeg`/`.png`/`.heic`/
